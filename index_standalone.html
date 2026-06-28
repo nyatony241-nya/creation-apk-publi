@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUBLI - Le Réseau Social 100% Gabonais pour votre Business</title>
+    <meta name="description" content="Découvrez PUBLI, l'application mobile conçue pour le Gabon. Contournez les problèmes de VPN et touchez 100% des utilisateurs locaux.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === VARIABLES & BASE === */
+        :root {
+            --primary-orange: #FF6600;
+            --primary-orange-hover: #E55C00;
+            --secondary-orange: #FF8533;
+            --pure-white: #FFFFFF;
+            --off-white: #F8F9FA;
+            --dark-black: #0A0A0A;
+            --soft-black: #1A1A1A;
+            --text-gray: #4A4A4A;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--off-white);
+            color: var(--soft-black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* === UTILITIES === */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; }
+        h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 1.75rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-orange);
+            color: var(--pure-white);
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-orange-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 102, 0, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--dark-black);
+            border: 2px solid var(--dark-black);
+        }
+        .btn-outline:hover {
+            background-color: var(--dark-black);
+            color: var(--pure-white);
+        }
+
+        .btn-dark {
+            background-color: var(--dark-black);
+            color: var(--pure-white);
+        }
+        .btn-dark:hover {
+            background-color: var(--soft-black);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* === NAVBAR === */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1.25rem 0;
+            transition: all 0.3s ease;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-orange);
+            letter-spacing: -0.5px;
+        }
+        .logo span { color: var(--dark-black); }
+        
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { font-weight: 500; color: var(--text-gray); transition: color 0.3s ease; }
+        .nav-links a:hover { color: var(--primary-orange); }
+        .nav-actions { display: flex; gap: 1rem; }
+
+        /* === HERO SECTION === */
+        .hero {
+            padding: 12rem 0 6rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at 100% 0%, rgba(255,102,0,0.08) 0%, rgba(255,255,255,0) 50%),
+                        radial-gradient(circle at 0% 100%, rgba(0,0,0,0.03) 0%, rgba(255,255,255,0) 50%);
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 102, 0, 0.1);
+            color: var(--primary-orange);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            margin-bottom: 2.5rem;
+        }
+        .hero-actions { display: flex; gap: 1rem; }
+        
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .mockup-container {
+            background: linear-gradient(135deg, #FF6600, #1A1A1A);
+            border-radius: 30px;
+            padding: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+            transition: transform 0.5s ease;
+        }
+        .mockup-container:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+        .mockup-image {
+            border-radius: 24px;
+            width: 100%;
+            max-width: 320px;
+            display: block;
+        }
+
+        /* === FEATURES & SOLUTION === */
+        .features { padding: 8rem 0; background-color: var(--pure-white); }
+        .bg-gray { background-color: #F8F9FA; }
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+        .section-header p {
+            font-size: 1.125rem;
+            color: var(--text-gray);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            padding: 2.5rem;
+            border-radius: 20px;
+            background: var(--pure-white);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        .bg-gray .feature-card { background: var(--pure-white); }
+        .features:not(.bg-gray) .feature-card { background: var(--off-white); }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-orange);
+        }
+        .feature-icon {
+            width: 60px; height: 60px;
+            border-radius: 15px;
+            background: rgba(255, 102, 0, 0.1);
+            color: var(--primary-orange);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .feature-card p { color: var(--text-gray); }
+
+        /* === PRICING === */
+        .pricing {
+            padding: 8rem 0;
+            background-color: var(--dark-black);
+            color: var(--pure-white);
+        }
+        .pricing .section-header p { color: rgba(255,255,255,0.8); }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .pricing-card {
+            background: var(--soft-black);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .pricing-card.popular {
+            border-color: var(--primary-orange);
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(255, 102, 0, 0.2);
+            z-index: 2;
+        }
+        .pricing-card:hover { transform: translateY(-10px); }
+        .pricing-card.popular:hover { transform: scale(1.05) translateY(-10px); }
+        
+        .pricing-badge {
+            background: var(--primary-orange);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: var(--primary-orange);
+        }
+        .price span { font-size: 1rem; font-weight: 500; color: #888; }
+        
+        .pricing-features { text-align: left; margin-bottom: 2.5rem; }
+        .pricing-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #ccc;
+        }
+        .icon-check {
+            width: 20px; height: 20px;
+            fill: none; stroke: var(--primary-orange);
+            stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+        }
+
+        /* === PAYMENTS === */
+        .payments {
+            padding: 4rem 0;
+            background: var(--pure-white);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+        .payments p {
+            font-weight: 600;
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+        }
+        .payment-logos {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            align-items: center;
+        }
+        .pm-logo {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 1.5rem; font-weight: bold;
+        }
+        .pm-icon {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 14px;
+        }
+        .airtel { color: #E40000; }
+        .airtel .pm-icon { background-color: #E40000; }
+        .moov { color: #005CA9; }
+        .moov .pm-icon { background-color: #005CA9; }
+
+        /* === FOOTER === */
+        .footer {
+            background: var(--dark-black);
+            color: var(--pure-white);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+        .footer-logo {
+            font-size: 2rem; font-weight: 800; color: var(--primary-orange);
+            margin-bottom: 1rem; display: block;
+        }
+        .footer-desc { color: #888; max-width: 400px; }
+        .footer h4 { font-size: 1.25rem; margin-bottom: 1.5rem; }
+        .footer ul li { margin-bottom: 0.75rem; }
+        .footer ul a { color: #888; transition: color 0.3s ease; }
+        .footer ul a:hover { color: var(--primary-orange); }
+        .footer-bottom {
+            text-align: center; padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #666; font-size: 0.875rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 992px) {
+            .hero .container { grid-template-columns: 1fr; text-align: center; }
+            .hero-content { margin: 0 auto; }
+            .hero-actions { justify-content: center; }
+            .pricing-card.popular { transform: none; }
+            .pricing-card.popular:hover { transform: translateY(-5px); }
+            .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links, .nav-actions .btn-outline { display: none; }
+            h1 { font-size: 2.5rem; }
+            .hero { padding: 8rem 0 4rem; }
+            .features { padding: 4rem 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo"><span>PUB</span>LI.</a>
+            <div class="nav-links">
+                <a href="#features">Fonctionnalités</a>
+                <a href="#solution">La Solution</a>
+                <a href="#pricing">Tarifs</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline">Se Connecter</button>
+                <button class="btn btn-primary">Télécharger l'App</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">Le 1er Réseau Social 100% Gabonais 🇬🇦</span>
+                <h1>Touchez <span class="text-gradient">VRAIMENT</span> votre cible au Gabon.</h1>
+                <p>Fini les publicités perdues à cause des VPN. Avec PUBLI, connectez votre business directement aux utilisateurs locaux. Boostez votre visibilité par ville ou province, en toute simplicité.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Télécharger l'Application
+                    </button>
+                    <button class="btn btn-dark">Inscrire mon Business</button>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="mockup-container">
+                    <img src="https://images.unsplash.com/photo-1616423640778-28d1b53229bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mockup App PUBLI" class="mockup-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Une plateforme pensée pour <span class="text-gradient">tous</span></h2>
+                <p>Que vous soyez un simple utilisateur, un petit commerce ou une grande entreprise, PUBLI a la solution pour vous.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <h3>Utilisateurs Simples</h3>
+                    <p>Découvrez les meilleurs plans, services et commerces autour de vous. Ne manquez plus aucune promotion locale.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                    </div>
+                    <h3>Business & Commerces</h3>
+                    <p>Faites grandir votre activité. Créez votre vitrine digitale et attirez de nouveaux clients chaque jour.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14v-4z"></path><rect x="3" y="6" width="12" height="12" rx="2" ry="2"></rect></svg>
+                    </div>
+                    <h3>Stories & Vidéos</h3>
+                    <p>Partagez votre quotidien ou vos offres en vidéo courte (maximum 60 secondes) pour captiver votre audience.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div>
+                    <h3>Autour de moi</h3>
+                    <p>Découvrez instantanément les commerces, les bons plans et les professionnels situés à quelques mètres de votre position.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section id="solution" class="features bg-gray">
+        <div class="container">
+            <div class="section-header">
+                <h2>Le problème des <span style="color: #FF0000;">VPN</span> résolu.</h2>
+                <p>Aujourd'hui au Gabon, cibler localement sur les réseaux classiques est impossible car la majorité utilise des VPN. Sur PUBLI, votre audience est garantie 100% locale.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+                    </div>
+                    <h3>Boost Éclair</h3>
+                    <p>Envoyez une notification instantanée à 1000 utilisateurs ciblés situés directement dans votre ville.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    </div>
+                    <h3>Boost Ville</h3>
+                    <p>Mettez votre publication en avant pendant 7 jours continus, visible par tous les utilisateurs de votre ville.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </div>
+                    <h3>Boost National</h3>
+                    <p>Dominez tout le pays. Votre annonce est mise en avant pendant 7 jours dans absolument tout le Gabon.</p>
+                </div>
+
+                <div class="feature-card" style="border-color: var(--primary-orange); box-shadow: var(--shadow-md);">
+                    <div class="feature-icon" style="background: var(--primary-orange); color: white;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <h3 style="color: var(--primary-orange);">Flash du Jour</h3>
+                    <p>Le slot PREMIUM ultime : 24 heures d'exclusivité totale. Vous êtes la première chose que tout le monde voit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Des tarifs <span class="text-gradient">abordables</span> pour tous</h2>
+                <p>Accédez à des outils professionnels sans vous ruiner. Payez facilement via Mobile Money.</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <!-- Plan 1 -->
+                <div class="pricing-card">
+                    <h3>Profil Starter</h3>
+                    <div class="price">Gratuit<span>/à vie</span></div>
+                    <ul class="pricing-features">
+                        <li><svg class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg> Création de profil</li>
+                        <li><svg class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg> Consultation des offres</li>
+                        <li><svg class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg> Interaction basique</li>
+                        <li style="opacity: 0.3"><svg class="icon-check" style="stroke: #666"><polyline points="20 6 9 17 4 12"></polyline></svg> Boost de publications</li>
+                    </ul>
+                    <button class="btn btn-outline" style="color: white; border-color: white; width: 100%;">S'inscrire</button>
+                </div>
+                
+                <!-- Plan 2 -->
+                <div class="pricing-card popular">
+                    <span class="pricing-badge">LE PLUS POPULAIRE</span>
+                    <h3>Business Pro</h3>
+                    <div class="price">5.000F<span>/mois</span></div>
+                    <ul class="pricing-features">
+                        <li><svg class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg> Vitrine professionnelle</li>
+                        <li><svg class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg> 2 Boosts offerts / mois</li>
+                        <li><svg class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg> Visibilité par Ville</li>
+                        <li><svg class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg> Badge de confiance</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%;">Passer Pro</button>
+                </div>
+                
+                <!-- Plan 3 -->
+                <div class="pricing-card">
+                    <h3>Entreprise Premium</h3>
+                    <div class="price">15.000F<span>/mois</span></div>
+                    <ul class="pricing-features">
+                        <li><svg class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg> Compte Corporate</li>
+                        <li><svg class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg> Boosts Nationaux illimités</li>
+                        <li><svg class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg> Statistiques avancées</li>
+                        <li><svg class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg> Support prioritaire</li>
+                    </ul>
+                    <button class="btn btn-outline" style="color: white; border-color: white; width: 100%;">Contacter les Ventes</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section class="payments">
+        <div class="container">
+            <p>PAIEMENTS SÉCURISÉS ET LOCAUX</p>
+            <div class="payment-logos">
+                <div class="pm-logo airtel">
+                    <div class="pm-icon">AM</div>
+                    Airtel Money
+                </div>
+                <div class="pm-logo moov">
+                    <div class="pm-icon">MM</div>
+                    Moov Money
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="#" class="footer-logo"><span>PUB</span>LI.</a>
+                    <p class="footer-desc">Le premier réseau social pensé par et pour le Gabon. Connectez-vous, partagez et faites grandir votre business sans frontières numériques.</p>
+                </div>
+                <div>
+                    <h4>Liens Rapides</h4>
+                    <ul>
+                        <li><a href="#features">Fonctionnalités</a></li>
+                        <li><a href="#pricing">Tarifs</a></li>
+                        <li><a href="#">Télécharger l'App</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Légal & Support</h4>
+                    <ul>
+                        <li><a href="#">Conditions d'utilisation</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Nous contacter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PUBLI Gabon. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass');
+            } else {
+                navbar.classList.remove('glass');
+            }
+        });
+    </script>
+</body>
+</html>
