@@ -3,304 +3,696 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PUBLI - Application Mobile</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<title>PUBLI - Application Mobile Officielle</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--orange:#FF6600;--black:#0A0A0A;--white:#FFF;--gray:#F5F5F5;--text:#4A4A4A}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Outfit',sans-serif;background:#E8E8E8;display:flex;justify-content:center;align-items:center;min-height:100vh}
-.phone{width:390px;height:844px;background:var(--white);border-radius:40px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;display:flex;flex-direction:column}
-.statusbar{height:50px;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;padding:0 25px}
-.screen{flex:1;overflow-y:auto;background:var(--gray)}
-.screen::-webkit-scrollbar{display:none}
-.bottombar{height:80px;background:var(--white);border-top:1px solid #E0E0E0;display:flex;justify-content:space-around;align-items:center;padding-bottom:10px}
-.tab{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;opacity:.5;transition:.3s}
-.tab.active{opacity:1}
-.tab.active svg{color:var(--orange)}
-.tab.active span{color:var(--orange)}
-.tab span{font-size:10px;font-weight:600}
-.tab-plus{width:56px;height:56px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-25px;box-shadow:0 4px 15px rgba(255,102,0,.4);cursor:pointer}
+:root {
+  --orange: #FF6600;
+  --orange-light: #FFF0E6;
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+  --bg: #F8F9FA;
+  --text: #4A4A4A;
+  --border: #E8E8E8;
+  --green: #00C853;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+body { font-family:'Outfit',sans-serif; background:#E0E0E0; display:flex; justify-content:center; align-items:center; min-height:100vh; padding:20px; }
+.phone { width:390px; height:844px; background:var(--white); border-radius:45px; overflow:hidden; box-shadow:0 25px 70px rgba(0,0,0,.25); border:10px solid #111; position:relative; display:flex; flex-direction:column; }
+.statusbar { height:44px; background:var(--white); display:flex; align-items:center; justify-content:space-between; padding:0 25px; font-size:14px; font-weight:700; z-index:10; }
+.screen { flex:1; overflow-y:auto; background:var(--bg); position:relative; padding-bottom:20px; }
+.screen::-webkit-scrollbar { display:none; }
+
+/* Header commun */
+.app-header { background:var(--white); padding:10px 20px 15px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:5; }
+.logo { font-size:24px; font-weight:900; letter-spacing:-0.5px; }
+.logo span { color:var(--black); }
+.logo { color:var(--orange); }
+.header-loc { display:flex; align-items:center; gap:5px; font-size:13px; font-weight:600; color:var(--black); background:var(--bg); padding:5px 12px; border-radius:20px; cursor:pointer; }
+.header-icon { width:38px; height:38px; border-radius:50%; background:var(--bg); display:flex; align-items:center; justify-content:center; cursor:pointer; position:relative; }
+.notif-dot { width:8px; height:8px; background:var(--orange); border-radius:50%; position:absolute; top:8px; right:8px; }
+
 /* Pages */
-.page{display:none;min-height:100%}
-.page.active{display:block}
-/* Home */
-.app-header{background:var(--white);padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:900}.logo span{color:var(--black)}.logo{color:var(--orange)}
-.stories{display:flex;gap:12px;padding:15px 20px;background:var(--white);overflow-x:auto;margin-bottom:8px}
-.story{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:65px}
-.story-ring{width:65px;height:65px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#FF6600,#FF8533)}
-.story-img{width:100%;height:100%;border-radius:50%;background:#ddd;border:2px solid white;display:flex;align-items:center;justify-content:center;font-size:20px}
-.story span{font-size:11px;color:var(--text)}
-.post{background:var(--white);margin-bottom:8px;padding:15px 20px}
-.post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.post-avatar{width:40px;height:40px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px}
-.post-info h4{font-size:14px;font-weight:700}.post-info p{font-size:11px;color:var(--text)}
-.post-image{width:100%;height:220px;border-radius:12px;overflow:hidden;position:relative;background:#ddd}
-.post-image img{width:100%;height:100%;object-fit:cover}
-.post-badge{position:absolute;top:10px;left:10px;background:var(--orange);color:white;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
-.post-timer{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.7);color:white;padding:3px 8px;border-radius:8px;font-size:11px}
-.post-text{margin-top:12px;font-size:13px;line-height:1.5}
-.post-actions{display:flex;gap:20px;margin-top:12px}
-.post-actions button{background:none;border:none;display:flex;align-items:center;gap:5px;font-size:13px;color:var(--text);cursor:pointer;font-family:inherit}
-.boost-btn{display:block;width:100%;margin-top:12px;padding:12px;background:var(--orange);color:white;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
-/* Boost Page */
-.page-title{padding:20px;background:var(--white);margin-bottom:8px}
-.page-title h2{font-size:22px;font-weight:800}.page-title p{font-size:13px;color:var(--text);margin-top:4px}
-.boost-card{background:var(--white);margin:0 15px 12px;padding:20px;border-radius:16px;border:1px solid #E0E0E0;cursor:pointer;transition:.3s}
-.boost-card:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.08)}
-.boost-card.premium{background:var(--orange);border-color:var(--orange);color:white}
-.boost-card .bc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.bc-icon{width:45px;height:45px;border-radius:12px;background:rgba(255,102,0,.1);display:flex;align-items:center;justify-content:center}
-.premium .bc-icon{background:rgba(255,255,255,.2)}
-.bc-price{font-size:16px;font-weight:900;color:var(--orange)}
-.premium .bc-price{color:white}
-.boost-card h3{font-size:16px;font-weight:700;margin-bottom:4px}
-.boost-card p{font-size:12px;color:var(--text)}
-.premium p{color:rgba(255,255,255,.85)}
-/* Profile */
-.profile-header{background:var(--white);text-align:center;padding:30px 20px;margin-bottom:8px}
-.profile-avatar{width:80px;height:80px;border-radius:50%;background:var(--orange);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;color:white;font-size:28px;font-weight:800}
-.profile-header h3{font-size:18px;font-weight:700}.profile-header p{color:var(--text);font-size:13px}
-.sub-card{margin:0 15px 10px;padding:18px;background:var(--white);border-radius:14px;border:2px solid #E0E0E0;cursor:pointer;transition:.3s}
-.sub-card:hover{border-color:var(--orange)}
-.sub-card.active-sub{background:var(--black);border-color:var(--black);color:white}
-.sub-card h4{font-size:15px;font-weight:700}.sub-card .sub-price{color:var(--orange);font-weight:900;font-size:15px;margin:4px 0}
-.sub-card p{font-size:12px;color:var(--text)}
-.active-sub p{color:#aaa}
-/* Search */
-.search-bar{margin:15px;padding:12px 18px;background:var(--white);border-radius:12px;border:1px solid #E0E0E0;display:flex;align-items:center;gap:10px}
-.search-bar input{border:none;outline:none;font-family:inherit;font-size:14px;width:100%;background:transparent}
-.nearby-card{margin:0 15px 10px;padding:15px;background:var(--white);border-radius:14px;display:flex;align-items:center;gap:12px}
-.nearby-icon{width:50px;height:50px;border-radius:12px;background:rgba(255,102,0,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nearby-card h4{font-size:14px;font-weight:700}.nearby-card p{font-size:12px;color:var(--text)}
-.nearby-card .dist{font-size:11px;color:var(--orange);font-weight:600;margin-top:2px}
-/* New Backend-Inspired Styles */
-.live-ticker{background:#111;color:#fff;font-size:11px;padding:8px 15px;display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap}
-.ticker-dot{width:8px;height:8px;background:#00FF66;border-radius:50%;display:inline-block;animation:pulse 1.5s infinite}
-@keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
-.section-title{padding:12px 20px 5px;font-size:14px;font-weight:800;color:var(--black);display:flex;justify-content:space-between;align-items:center}
-.section-title span{font-size:11px;color:var(--orange);font-weight:600;cursor:pointer}
-.vedette-box{margin:0 15px 12px;background:linear-gradient(135deg,#FF6600,#FF8533);border-radius:16px;padding:15px;color:white;position:relative;overflow:hidden}
-.vedette-box h4{font-size:15px;font-weight:800;margin-bottom:4px}
-.vedette-box p{font-size:12px;opacity:.9;margin-bottom:10px}
-.vedette-tag{background:rgba(0,0,0,.4);padding:3px 8px;border-radius:10px;font-size:10px;font-weight:700;display:inline-block;margin-bottom:8px}
-.filter-bar{display:flex;gap:8px;padding:0 15px 12px;overflow-x:auto}
-.filter-pill{background:var(--white);border:1px solid #ddd;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer}
-.filter-pill.active{background:var(--black);color:white;border-color:var(--black)}
-.alert-box{margin:15px;background:#FFF9F5;border:1px dashed var(--orange);padding:15px;border-radius:14px;text-align:center}
-.alert-box h4{font-size:14px;color:var(--orange);font-weight:700;margin-bottom:4px}
-.alert-box p{font-size:11px;color:var(--text);margin-bottom:10px}
-.alert-btn{background:var(--orange);color:white;border:none;padding:8px 16px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
-@media(max-width:420px){.phone{width:100%;height:100vh;border-radius:0}}
+.page { display:none; animation:fadeIn .2s ease; }
+.page.active { display:block; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+/* Navigation du bas */
+.bottombar { height:85px; background:var(--white); border-top:1px solid var(--border); display:flex; justify-content:space-around; align-items:center; padding:0 10px 15px; position:absolute; bottom:0; width:100%; z-index:20; }
+.tab { display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; color:#999; transition:.2s; flex:1; }
+.tab.active { color:var(--orange); font-weight:700; }
+.tab span { font-size:11px; }
+.tab-plus-container { flex:1; display:flex; justify-content:center; }
+.tab-plus { width:58px; height:58px; background:var(--orange); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-top:-30px; box-shadow:0 6px 20px rgba(255,102,0,.4); cursor:pointer; transition:.2s; }
+.tab-plus:active { transform:scale(0.95); }
+
+/* --- PAGE ACCUEIL --- */
+.stories { display:flex; gap:15px; padding:15px 20px; background:var(--white); overflow-x:auto; border-bottom:1px solid var(--border); }
+.story { display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; }
+.story-add { width:65px; height:65px; border-radius:50%; border:2px dashed #CCC; display:flex; align-items:center; justify-content:center; position:relative; background:#FAFAFA; }
+.story-add-badge { position:absolute; bottom:-2px; right:-2px; width:22px; height:22px; background:var(--orange); border-radius:50%; color:white; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:bold; border:2px solid white; }
+.story-ring { width:65px; height:65px; border-radius:50%; padding:3px; background:linear-gradient(135deg,#FF6600,#FF8533); }
+.story-img { width:100%; height:100%; border-radius:50%; background:#EEE; border:2px solid white; display:flex; align-items:center; justify-content:center; font-size:22px; }
+.story span { font-size:11px; font-weight:600; color:var(--black); }
+
+.flash-box { margin:15px 20px; background:var(--white); border:2px solid var(--orange); border-radius:20px; padding:16px; box-shadow:0 8px 25px rgba(255,102,0,.08); }
+.flash-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.flash-title { display:flex; align-items:center; gap:6px; font-weight:800; font-size:15px; }
+.flash-timer { background:var(--orange-light); color:var(--orange); font-weight:800; font-size:12px; padding:4px 10px; border-radius:12px; }
+.flash-empty { text-align:center; padding:15px 0 5px; color:gray; font-size:13px; }
+
+.cat-scroll { display:flex; gap:12px; padding:5px 20px 15px; overflow-x:auto; }
+.cat-item { display:flex; flex-direction:column; align-items:center; gap:6px; min-width:65px; cursor:pointer; }
+.cat-icon { width:55px; height:55px; border-radius:18px; background:var(--white); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:24px; transition:.2s; box-shadow:0 2px 8px rgba(0,0,0,.03); }
+.cat-item.active .cat-icon { background:var(--orange); border-color:var(--orange); }
+.cat-item span { font-size:12px; font-weight:600; color:var(--text); }
+.cat-item.active span { color:var(--orange); font-weight:800; }
+
+.sec-head { display:flex; justify-content:space-between; align-items:center; padding:10px 20px; }
+.sec-head h3 { font-size:18px; font-weight:800; color:var(--black); }
+.sec-head a { font-size:13px; font-weight:700; color:var(--orange); text-decoration:none; cursor:pointer; }
+
+.empty-state { text-align:center; padding:30px 20px; color:gray; }
+.empty-icon { font-size:45px; margin-bottom:10px; opacity:.6; }
+.empty-text { font-size:13px; line-height:1.5; }
+
+/* --- FLUX TIKTOK / INSTAGRAM --- */
+.feed-post { margin:0 15px 20px; background:var(--black); border-radius:26px; overflow:hidden; position:relative; height:450px; color:white; box-shadow:0 10px 30px rgba(0,0,0,.15); display:flex; flex-direction:column; justify-content:space-between; padding:16px; background-size:cover; background-position:center; }
+.fp-overlay { position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(to bottom, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.8) 100%); z-index:1; }
+.fp-header { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; }
+.fp-user { display:flex; align-items:center; gap:10px; }
+.fp-avatar { width:42px; height:42px; border-radius:50%; background:var(--orange); display:flex; align-items:center; justify-content:center; font-size:20px; border:2px solid white; }
+.fp-uname { font-size:14px; font-weight:800; display:flex; align-items:center; gap:4px; text-shadow:0 1px 3px rgba(0,0,0,.8); }
+.fp-loc { font-size:11px; color:#DDD; text-shadow:0 1px 2px rgba(0,0,0,.8); }
+.fp-follow { background:var(--orange); color:white; font-size:12px; font-weight:800; padding:6px 14px; border-radius:20px; cursor:pointer; box-shadow:0 4px 10px rgba(255,102,0,.4); }
+.fp-content { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-end; }
+.fp-left { max-width:75%; }
+.fp-price { background:var(--orange); color:white; font-size:16px; font-weight:900; padding:6px 14px; border-radius:14px; display:inline-block; margin-bottom:8px; box-shadow:0 4px 12px rgba(0,0,0,.3); }
+.fp-title { font-size:15px; font-weight:700; line-height:1.3; margin-bottom:8px; text-shadow:0 1px 3px rgba(0,0,0,.8); }
+.fp-tags { display:flex; gap:6px; flex-wrap:wrap; }
+.fp-tag { background:rgba(255,255,255,.2); backdrop-filter:blur(5px); padding:4px 10px; border-radius:10px; font-size:11px; font-weight:600; }
+.fp-actions { display:flex; flex-direction:column; align-items:center; gap:16px; }
+.fp-act { display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; }
+.fp-icon { width:46px; height:46px; border-radius:50%; background:rgba(0,0,0,.5); backdrop-filter:blur(5px); display:flex; align-items:center; justify-content:center; font-size:22px; border:1px solid rgba(255,255,255,.2); transition:.2s; }
+.fp-act:active .fp-icon { transform:scale(0.85); background:var(--orange); }
+.fp-count { font-size:12px; font-weight:700; text-shadow:0 1px 3px rgba(0,0,0,.8); }
+
+/* --- PAGE CHERCHER --- */
+.search-input-container { margin:15px 20px; background:var(--white); border:1px solid var(--border); border-radius:16px; padding:12px 16px; display:flex; align-items:center; gap:10px; box-shadow:0 2px 10px rgba(0,0,0,.02); }
+.search-input-container input { border:none; outline:none; width:100%; font-family:inherit; font-size:14px; background:transparent; }
+.search-pills { display:flex; gap:10px; padding:0 20px 15px; overflow-x:auto; }
+.s-pill { background:var(--white); border:1px solid var(--border); padding:8px 16px; border-radius:20px; font-size:13px; font-weight:600; color:var(--black); display:flex; align-items:center; gap:6px; white-space:nowrap; cursor:pointer; transition:.2s; }
+.s-pill.active { background:var(--black); color:white; border-color:var(--black); }
+
+/* --- PAGE PROFIL (Design calqué sur captures 1, 2, 3) --- */
+.profile-banner { background:var(--orange); height:120px; position:relative; display:flex; justify-content:flex-end; padding:15px 20px; }
+.profile-banner .gear-btn { width:36px; height:36px; background:rgba(255,255,255,.3); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; cursor:pointer; }
+.profile-content { padding:0 20px; margin-top:-45px; }
+.profile-user-row { display:flex; flex-direction:column; align-items:flex-start; margin-bottom:15px; }
+.avatar-container { position:relative; margin-bottom:10px; }
+.avatar-main { width:80px; height:80px; border-radius:50%; background:var(--white); border:4px solid var(--white); box-shadow:0 5px 15px rgba(0,0,0,.1); display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900; color:var(--orange); }
+.avatar-badge { position:absolute; bottom:2px; right:2px; width:22px; height:22px; background:var(--green); border-radius:50%; border:2px solid white; display:flex; align-items:center; justify-content:center; color:white; font-size:12px; }
+.p-name { font-size:22px; font-weight:900; color:var(--black); }
+.p-sub { font-size:13px; color:gray; margin-top:2px; }
+.p-tier-badge { background:var(--orange-light); color:var(--orange); font-size:12px; font-weight:800; padding:4px 12px; border-radius:12px; margin-top:8px; display:inline-flex; align-items:center; gap:4px; }
+
+.trust-card { background:var(--white); border-radius:18px; padding:15px; margin-bottom:15px; border:1px solid var(--border); }
+.trust-bar-bg { height:8px; background:#E0E0E0; border-radius:4px; overflow:hidden; margin-bottom:8px; }
+.trust-bar-fill { width:25%; height:100%; background:var(--green); border-radius:4px; }
+.trust-label { font-size:12px; font-weight:600; color:gray; }
+
+.stats-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:15px; }
+.stat-box { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:15px 10px; text-align:center; }
+.stat-num { font-size:18px; font-weight:900; color:var(--black); }
+.stat-lbl { font-size:11px; font-weight:600; color:gray; margin-top:2px; }
+
+.menu-list { display:flex; flex-direction:column; gap:10px; padding-bottom:40px; }
+.menu-card { background:var(--white); border:1px solid var(--border); border-radius:18px; padding:16px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; transition:.2s; }
+.menu-card:active { transform:scale(0.98); border-color:var(--orange); }
+.menu-left { display:flex; align-items:center; gap:14px; }
+.menu-icon { width:42px; height:42px; border-radius:14px; background:var(--bg); display:flex; align-items:center; justify-content:center; font-size:20px; }
+.menu-text h4 { font-size:15px; font-weight:700; color:var(--black); }
+.menu-text p { font-size:12px; color:gray; margin-top:2px; }
+.menu-arrow { font-size:18px; color:#CCC; font-weight:bold; }
+.menu-logout h4 { color:#E53935; }
+
+/* --- MODALS (Bottom Sheets) --- */
+.modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.6); z-index:100; display:none; justify-content:center; align-items:flex-end; animation:fadeIn .2s ease; }
+.modal-sheet { width:390px; max-height:90%; background:var(--white); border-radius:30px 30px 0 0; padding:20px; overflow-y:auto; animation:slideUp .3s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+.modal-handle { width:40px; height:5px; background:#E0E0E0; border-radius:5px; margin:0 auto 15px; }
+.modal-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
+.modal-title h3 { font-size:20px; font-weight:900; }
+.modal-close { width:32px; height:32px; background:var(--bg); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; cursor:pointer; color:gray; }
+.modal-sub { font-size:13px; color:gray; margin-bottom:20px; }
+
+/* Modal Boost Form */
+.boost-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+.b-option { border:2px solid var(--border); border-radius:16px; padding:15px; cursor:pointer; transition:.2s; background:var(--white); }
+.b-option.selected { border-color:var(--orange); background:var(--orange-light); }
+.b-opt-title { font-size:14px; font-weight:700; color:var(--black); margin-bottom:4px; }
+.b-opt-price { font-size:18px; font-weight:900; color:var(--orange); margin-bottom:4px; }
+.b-opt-desc { font-size:11px; color:gray; line-height:1.3; }
+
+.form-label { font-size:14px; font-weight:700; color:var(--black); margin-bottom:10px; display:block; }
+.operator-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+.op-card { border:2px solid var(--border); border-radius:16px; padding:14px; text-align:center; font-weight:700; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
+.op-card.selected { border-color:var(--orange); background:var(--orange-light); color:var(--orange); }
+
+.phone-input { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:15px; font-size:16px; font-family:inherit; font-weight:600; outline:none; margin-bottom:20px; }
+.phone-input:focus { border-color:var(--orange); }
+
+.summary-box { background:var(--bg); border-radius:16px; padding:15px; margin-bottom:20px; }
+.sum-row { display:flex; justify-content:space-between; font-size:14px; margin-bottom:8px; }
+.sum-row.total { font-weight:900; font-size:16px; color:var(--black); border-top:1px solid #DDD; padding-top:8px; margin-bottom:0; }
+.sum-row.total span:last-child { color:var(--orange); }
+
+.btn-primary { width:100%; background:var(--orange); color:white; border:none; border-radius:16px; padding:16px; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 8px 20px rgba(255,102,0,.3); transition:.2s; font-family:inherit; }
+.btn-primary:active { transform:scale(0.98); }
+
+/* Modal Nouvelle Annonce */
+.upload-box { border:2px dashed #CCC; border-radius:20px; padding:30px 20px; text-align:center; background:#FAFAFA; cursor:pointer; margin-bottom:20px; }
+.upload-box svg { color:gray; margin-bottom:8px; }
+.upload-box h4 { font-size:14px; font-weight:700; color:var(--black); }
+.upload-box p { font-size:12px; color:gray; margin-top:2px; }
+.select-input, .text-input { width:100%; background:var(--white); border:1px solid var(--border); border-radius:16px; padding:14px 16px; font-size:14px; font-family:inherit; outline:none; margin-bottom:15px; font-weight:500; }
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.tags-wrap { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:25px; }
+.tag-pill { background:var(--white); border:1px solid var(--border); padding:8px 14px; border-radius:20px; font-size:12px; font-weight:600; cursor:pointer; }
+.tag-pill.active { background:var(--black); color:white; border-color:var(--black); }
 </style>
 </head>
 <body>
-<div class="phone">
-  <div class="statusbar">19:30</div>
 
-  <div class="screen">
-    <!-- HOME -->
+<div class="phone">
+  <div class="statusbar">
+    <span>19:30</span>
+    <div style="display:flex;gap:6px">📶 📡 🔋</div>
+  </div>
+
+  <div class="screen" id="main-screen">
+    <!-- ONGLET ACCUEIL -->
     <div class="page active" id="page-home">
       <div class="app-header">
         <div class="logo"><span>PUB</span>LI.</div>
-        <div style="display:flex;gap:15px">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="header-loc" onclick="alert('📍 Changement de ville : Libreville, Port-Gentil, Franceville, Oyem...')">
+          📍 Libreville ⌄
+        </div>
+        <div class="header-icon" onclick="alert('🔔 Vos notifications :\n\n• Boutique La Grâce a boosté une annonce\n• Nouveau message reçu')">
+          🔔<div class="notif-dot"></div>
         </div>
       </div>
+
       <div class="stories">
-        <div class="story"><div class="story-ring"><div class="story-img">☕</div></div><span>Café LBV</span></div>
-        <div class="story"><div class="story-ring"><div class="story-img">👗</div></div><span>Mode PG</span></div>
-        <div class="story"><div class="story-ring"><div class="story-img">🍔</div></div><span>FoodZone</span></div>
-        <div class="story"><div class="story-ring"><div class="story-img">🔧</div></div><span>AutoPro</span></div>
-        <div class="story"><div class="story-ring"><div class="story-img">💇</div></div><span>Salon VIP</span></div>
+        <div class="story" onclick="openModal('modal-post')">
+          <div class="story-add">
+            <span style="font-size:24px">📷</span>
+            <div class="story-add-badge">+</div>
+          </div>
+          <span>Ma story</span>
+        </div>
+        <div class="story" onclick="alert('▶️ Story vidéo (60s) : Café LBV')">
+          <div class="story-ring"><div class="story-img">☕</div></div>
+          <span>Café LBV</span>
+        </div>
+        <div class="story" onclick="alert('▶️ Story vidéo (60s) : AutoPro')">
+          <div class="story-ring"><div class="story-img">🚗</div></div>
+          <span>AutoPro</span>
+        </div>
+        <div class="story" onclick="alert('▶️ Story vidéo (60s) : Mode PG')">
+          <div class="story-ring"><div class="story-img">👗</div></div>
+          <span>Mode PG</span>
+        </div>
       </div>
-      <div class="live-ticker">
-        <span class="ticker-dot"></span>
-        <marquee scrollamount="4">Derniers paiements : Airtel Money · +2.500F (Boost Ville) par Boutique La Grâce  |  Moov Money · +5.000F (Abonnement Pro) par Garage AutoPro  |  Airtel Money · +500F (Boost Éclair) par Salon VIP</marquee>
+
+      <div class="flash-box" onclick="openModal('modal-boost')">
+        <div class="flash-head">
+          <div class="flash-title">⚡ Flash du Jour</div>
+          <div class="flash-timer">--:--:--</div>
+        </div>
+        <div class="flash-empty">Aucun Flash du Jour pour l'instant ⚡<br><span style="color:var(--orange);font-weight:700">Cliquez pour réserver ce slot 24h !</span></div>
       </div>
-      <div class="filter-bar" style="margin-top:10px">
-        <div class="filter-pill active">Tout le Gabon 🇬🇦</div>
-        <div class="filter-pill">Estuaire (Libreville)</div>
-        <div class="filter-pill">Ogooué-Maritime (POG)</div>
-        <div class="filter-pill">Haut-Ogooué (Franceville)</div>
-        <div class="filter-pill">Woleu-Ntem (Oyem)</div>
+
+      <div class="cat-scroll">
+        <div class="cat-item active" onclick="selectCat(this)"><div class="cat-icon">🏪</div><span>Tout</span></div>
+        <div class="cat-item" onclick="selectCat(this)"><div class="cat-icon">🚗</div><span>Auto</span></div>
+        <div class="cat-item" onclick="selectCat(this)"><div class="cat-icon">🍽️</div><span>Resto</span></div>
+        <div class="cat-item" onclick="selectCat(this)"><div class="cat-icon">🏠</div><span>Immo</span></div>
+        <div class="cat-item" onclick="selectCat(this)"><div class="cat-icon">📱</div><span>Tech</span></div>
+        <div class="cat-item" onclick="selectCat(this)"><div class="cat-icon">🔧</div><span>Services</span></div>
       </div>
-      <div class="section-title">En vedette ⭐ <span>Flash du Jour</span></div>
-      <div class="vedette-box">
-        <div class="vedette-tag">🔥 SPONSORISÉ 24H</div>
-        <h4>ExpressXport Sourcing Gabon</h4>
-        <p>Commandez en Chine et recevez à Libreville en 5 jours ! Tarifs imbattables sur le fret.</p>
-        <button style="background:white;color:var(--orange);border:none;padding:6px 12px;border-radius:8px;font-weight:800;font-size:11px;cursor:pointer">Contacter sur WhatsApp ↗</button>
+
+      <div class="sec-head">
+        <h3>En vedette ⭐</h3>
+        <a onclick="alert('⭐ Annonces en vedette filtrées par votre ville')">Tout voir</a>
       </div>
-      <div class="section-title">Dernières annonces <span>Autour de moi</span></div>
-      <div class="post">
-        <div class="post-head"><div class="post-avatar">AC</div><div class="post-info"><h4>L'Atelier Café Libreville</h4><p>📍 Libreville · il y a 2h</p></div></div>
-        <div class="post-image"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80" alt="Café"><div class="post-badge">⚡ Boosté</div><div class="post-timer">0:45 / 1:00</div></div>
-        <p class="post-text">Dégustez nos nouveaux cafés bio ! Offre spéciale cette semaine 🔥 #Libreville #Café #Publi</p>
-        <div class="post-actions"><button>❤️ 145</button><button>💬 23</button><button>↗️ 18</button></div>
-        <button class="boost-btn">🚀 Booster ce post</button>
+      <div class="feed-post" style="background-image:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80')">
+        <div class="fp-overlay"></div>
+        <div class="fp-header">
+          <div class="fp-user">
+            <div class="fp-avatar">🍔</div>
+            <div>
+              <div class="fp-uname">Burger Lounge <span style="color:#00C853">✓</span></div>
+              <div class="fp-loc">📍 Libreville · Sponsorisé ⭐</div>
+            </div>
+          </div>
+          <div class="fp-follow" onclick="alert('🎉 Vous suivez maintenant Burger Lounge !')">+ Suivre</div>
+        </div>
+        <div class="fp-content">
+          <div class="fp-left">
+            <div class="fp-price">4 500 FCFA</div>
+            <div class="fp-title">🔥 Le véritable Double Smash Burger au Cheddar coulant ! Livraison 30 min sur Libreville.</div>
+            <div class="fp-tags">
+              <span class="fp-tag">#Resto</span>
+              <span class="fp-tag">#Libreville</span>
+              <span class="fp-tag">#Promo</span>
+            </div>
+          </div>
+          <div class="fp-actions">
+            <div class="fp-act" onclick="this.querySelector('.fp-count').textContent = parseInt(this.querySelector('.fp-count').textContent)+1; alert('❤️ Like ajouté !')">
+              <div class="fp-icon">❤️</div>
+              <span class="fp-count">1240</span>
+            </div>
+            <div class="fp-act" onclick="alert('💬 Commentaires (84) :\n\n• @Marc : Trop bon ce burger !\n• @Sarah : Livraison rapide à Louis ?')">
+              <div class="fp-icon">💬</div>
+              <span class="fp-count">84</span>
+            </div>
+            <div class="fp-act" onclick="alert('↗️ Lien WhatsApp copié ! Partagez l annonce à vos contacts.')">
+              <div class="fp-icon">↗️</div>
+              <span class="fp-count">Partager</span>
+            </div>
+            <div class="fp-act" onclick="openModal('modal-boost')">
+              <div class="fp-icon" style="background:var(--orange)">🚀</div>
+              <span class="fp-count">Booster</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="post">
-        <div class="post-head"><div class="post-avatar" style="background:#0A0A0A">BG</div><div class="post-info"><h4>Boutique La Grâce</h4><p>📍 Port-Gentil · il y a 5h</p></div></div>
-        <div class="post-image"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Boutique"><div class="post-timer">0:32 / 1:00</div></div>
-        <p class="post-text">Nouvelle collection disponible ! Passez nous voir au marché central 👗✨</p>
-        <div class="post-actions"><button>❤️ 89</button><button>💬 12</button><button>↗️ 7</button></div>
-        <button class="boost-btn">🚀 Booster ce post</button>
+
+      <div class="sec-head">
+        <h3>Près de vous</h3>
+        <a onclick="showTab('search')">Tout voir</a>
+      </div>
+      
+      <div class="feed-post" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80')">
+        <div class="fp-overlay"></div>
+        <div class="fp-header">
+          <div class="fp-user">
+            <div class="fp-avatar">🚗</div>
+            <div>
+              <div class="fp-uname">AutoPro Gabon <span style="color:#00C853">✓</span></div>
+              <div class="fp-loc">📍 Zone Industrielle Oloumi · À 2.4 km</div>
+            </div>
+          </div>
+          <div class="fp-follow" onclick="alert('🎉 Vous suivez maintenant AutoPro Gabon !')">+ Suivre</div>
+        </div>
+        <div class="fp-content">
+          <div class="fp-left">
+            <div class="fp-price">18 000 FCFA</div>
+            <div class="fp-title">🛠️ Vidange complète + diagnostic électronique gratuit ! Valable cette semaine.</div>
+            <div class="fp-tags">
+              <span class="fp-tag">#Auto</span>
+              <span class="fp-tag">#Garage</span>
+              <span class="fp-tag">#Urgent</span>
+            </div>
+          </div>
+          <div class="fp-actions">
+            <div class="fp-act" onclick="this.querySelector('.fp-count').textContent = parseInt(this.querySelector('.fp-count').textContent)+1; alert('❤️ Like ajouté !')">
+              <div class="fp-icon">❤️</div>
+              <span class="fp-count">512</span>
+            </div>
+            <div class="fp-act" onclick="alert('💬 Commentaires (19) :\n\n• @Jean : Le prix inclut l huile 5W40 ?\n• AutoPro : Oui tout est inclus !')">
+              <div class="fp-icon">💬</div>
+              <span class="fp-count">19</span>
+            </div>
+            <div class="fp-act" onclick="alert('↗️ Lien WhatsApp copié !')">
+              <div class="fp-icon">↗️</div>
+              <span class="fp-count">Partager</span>
+            </div>
+            <div class="fp-act" onclick="openModal('modal-boost')">
+              <div class="fp-icon" style="background:var(--orange)">🚀</div>
+              <span class="fp-count">Booster</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- SEARCH -->
+    <!-- ONGLET CHERCHER -->
     <div class="page" id="page-search">
-      <div class="app-header"><div class="logo"><span>PUB</span>LI.</div></div>
-      <div class="page-title"><h2>Près de vous 📍</h2><p>Découvrez les commerces et services de votre province</p></div>
-      <div class="search-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Rechercher un produit, une ville, un service..."></div>
-      <div class="filter-bar">
-        <div class="filter-pill active">Toutes catégories</div>
-        <div class="filter-pill">🍽️ Restauration</div>
-        <div class="filter-pill">👗 Mode & Beauté</div>
-        <div class="filter-pill">🔧 Services pro</div>
-        <div class="filter-pill">🚗 Auto & Moto</div>
+      <div class="app-header">
+        <div class="logo"><span>PUB</span>LI.</div>
+        <div class="header-loc">📍 Libreville ⌄</div>
+        <div class="header-icon">🔔</div>
       </div>
-      <div class="alert-box">
-        <h4>🔔 Créer une alerte sur mesure</h4>
-        <p>Soyez notifié par SMS / WhatsApp dès qu'une publication correspond à votre recherche dans votre ville.</p>
-        <button class="alert-btn" onclick="alert('✅ Alerte activée ! Vous recevrez les nouvelles annonces par notification.')">+ Activer une alerte</button>
+
+      <div class="search-input-container">
+        <span>🔍</span>
+        <input placeholder="Restaurant, mécanicien, appartement...">
       </div>
-      <div class="nearby-card"><div class="nearby-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6600" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h4>Café L'Atelier</h4><p>Café & Restaurant · Libreville</p><div class="dist">📍 350m de vous</div></div></div>
-      <div class="nearby-card"><div class="nearby-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6600" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h4>Garage AutoPro</h4><p>Réparation automobile · Libreville</p><div class="dist">📍 800m de vous</div></div></div>
-      <div class="nearby-card"><div class="nearby-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6600" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h4>Salon VIP Beauté</h4><p>Coiffure & Esthétique · Libreville</p><div class="dist">📍 1.2km de vous</div></div></div>
-      <div class="nearby-card"><div class="nearby-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6600" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h4>FoodZone Express</h4><p>Restauration rapide · Libreville</p><div class="dist">📍 1.5km de vous</div></div></div>
+
+      <div class="search-pills">
+        <div class="s-pill active" onclick="togglePill(this)">🎯 Autour de moi</div>
+        <div class="s-pill" onclick="togglePill(this)">🌐 Diaspora</div>
+        <div class="s-pill" onclick="togglePill(this)">🔔 Mes alertes</div>
+      </div>
+
+      <div class="sec-head">
+        <h3>Près de vous</h3>
+        <a>Tout voir</a>
+      </div>
+      <div class="feed-post" style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80')">
+        <div class="fp-overlay"></div>
+        <div class="fp-header">
+          <div class="fp-user">
+            <div class="fp-avatar">👟</div>
+            <div>
+              <div class="fp-uname">Sneakers 241 <span style="color:#00C853">✓</span></div>
+              <div class="fp-loc">📍 Centre-Ville Libreville · En stock</div>
+            </div>
+          </div>
+          <div class="fp-follow" onclick="alert('🎉 Vous suivez maintenant Sneakers 241 !')">+ Suivre</div>
+        </div>
+        <div class="fp-content">
+          <div class="fp-left">
+            <div class="fp-price">35 000 FCFA</div>
+            <div class="fp-title">👟 Nike Air Max 2026 Originales ! Pointures 40 à 45 disponibles. Livraison gratuite LBV.</div>
+            <div class="fp-tags">
+              <span class="fp-tag">#Mode</span>
+              <span class="fp-tag">#Sneakers</span>
+              <span class="fp-tag">#Promo</span>
+            </div>
+          </div>
+          <div class="fp-actions">
+            <div class="fp-act" onclick="this.querySelector('.fp-count').textContent = parseInt(this.querySelector('.fp-count').textContent)+1; alert('❤️ Like ajouté !')">
+              <div class="fp-icon">❤️</div>
+              <span class="fp-count">890</span>
+            </div>
+            <div class="fp-act" onclick="alert('💬 Commentaires (42) :\n\n• @Kévin : Vous avez du 43 en noir ?\n• Sneakers 241 : Oui disponible en boutique !')">
+              <div class="fp-icon">💬</div>
+              <span class="fp-count">42</span>
+            </div>
+            <div class="fp-act" onclick="alert('↗️ Lien WhatsApp copié !')">
+              <div class="fp-icon">↗️</div>
+              <span class="fp-count">Partager</span>
+            </div>
+            <div class="fp-act" onclick="openModal('modal-boost')">
+              <div class="fp-icon" style="background:var(--orange)">🚀</div>
+              <span class="fp-count">Booster</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- BOOST -->
-    <div class="page" id="page-boost">
-      <div class="app-header"><div class="logo"><span>PUB</span>LI.</div></div>
-      <div class="page-title"><h2>Booster une annonce</h2><p>Choisissez votre formule de visibilité</p></div>
-      <div class="boost-card"><div class="bc-head"><div class="bc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6600" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="bc-price">500 F</div></div><h3>Boost Éclair ⚡</h3><p>Notification push à 1.000 personnes de votre ville — Le prix d'une recharge !</p></div>
-      <div class="boost-card"><div class="bc-head"><div class="bc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6600" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="bc-price">2.500 F</div></div><h3>Boost Ville 📍</h3><p>7 jours en tête de fil dans votre ville — Moins cher qu'un déjeuner par jour</p></div>
-      <div class="boost-card"><div class="bc-head"><div class="bc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6600" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div><div class="bc-price">5.000 F</div></div><h3>Boost National 🇬🇦</h3><p>7 jours dans TOUT le Gabon — Toutes les villes, toutes les provinces</p></div>
-      <div class="boost-card premium"><div class="bc-head"><div class="bc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="bc-price">15.000 F</div></div><h3>⭐ Flash du Jour</h3><p>Place exclusive 24h — La 1ère chose que CHAQUE utilisateur voit en ouvrant PUBLI</p></div>
-    </div>
-
-    <!-- PROFILE -->
+    <!-- ONGLET PROFIL -->
     <div class="page" id="page-profile">
-      <div class="app-header"><div class="logo"><span>PUB</span>LI.</div></div>
-      <div class="profile-header"><div class="profile-avatar">MB</div><h3>Mon Business</h3><p>📍 Libreville, Gabon</p></div>
-      <div class="page-title"><h2>Mon abonnement</h2><p>Choisissez la formule qui vous convient</p></div>
-      <div class="sub-card"><h4>Essentiel</h4><div class="sub-price">Gratuit à vie</div><p>Voir les annonces, liker, commenter, découvrir les commerces autour de vous</p></div>
-      <div class="sub-card active-sub"><h4>Pro ✓</h4><div class="sub-price">2.500 FCFA / mois</div><p>Vitrine pro, 1 Boost Éclair offert/mois, badge vérifié, statistiques de vues</p></div>
-      <div class="sub-card"><h4>Business</h4><div class="sub-price">9.990 FCFA / mois</div><p>Page entreprise, 3 Boosts offerts/mois, analytics avancés, support prioritaire</p></div>
+      <div class="profile-banner">
+        <div class="gear-btn" onclick="alert('⚙️ Paramètres du compte\n\n• Notification push\n• Sécurité & Confidentialité\n• Langue : Français (Gabon)')">⚙️</div>
+      </div>
+      <div class="profile-content">
+        <div class="profile-user-row">
+          <div class="avatar-container">
+            <div class="avatar-main">V</div>
+            <div class="avatar-badge">✓</div>
+          </div>
+          <div class="p-name">Visiteur</div>
+          <div class="p-sub">@+24107000000 · Libreville</div>
+          <div class="p-tier-badge">👑 Gratuit</div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-bar-bg"><div class="trust-bar-fill"></div></div>
+          <div class="trust-label">Score confiance : Vérification de base (25%)</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-num">0</div><div class="stat-lbl">Annonces</div></div>
+          <div class="stat-box"><div class="stat-num">0</div><div class="stat-lbl">Vues</div></div>
+          <div class="stat-box"><div class="stat-num">0</div><div class="stat-lbl">Contacts</div></div>
+        </div>
+
+        <div class="menu-list">
+          <div class="menu-card" onclick="alert('🔲 Mes annonces\n\nVous êtes actuellement en Mode démo. Cliquez sur le + pour créer votre première annonce !')">
+            <div class="menu-left">
+              <div class="menu-icon" style="color:#FF6600">🔲</div>
+              <div class="menu-text"><h4>Mes annonces</h4><p>Mode démo</p></div>
+            </div>
+            <div class="menu-arrow">›</div>
+          </div>
+
+          <div class="menu-card" onclick="alert('📈 Statistiques détaillées\n\nSuivez les vues, clics WhatsApp et performances de vos boosts en temps réel.')">
+            <div class="menu-left">
+              <div class="menu-icon" style="color:#00C853">📈</div>
+              <div class="menu-text"><h4>Statistiques</h4><p>Vues, clics, revenus</p></div>
+            </div>
+            <div class="menu-arrow">›</div>
+          </div>
+
+          <div class="menu-card" onclick="alert('🔔 Mes alertes sauvegardées\n\nSoyez notifié dès qu un service recherché apparaît au Gabon.')">
+            <div class="menu-left">
+              <div class="menu-icon" style="color:#651FFF">🔔</div>
+              <div class="menu-text"><h4>Mes alertes</h4><p>Recherches sauvegardées</p></div>
+            </div>
+            <div class="menu-arrow">›</div>
+          </div>
+
+          <div class="menu-card" onclick="openModal('modal-boost')">
+            <div class="menu-left">
+              <div class="menu-icon" style="color:#FF6600">🚀</div>
+              <div class="menu-text"><h4>Booster une annonce</h4><p>0 boost actif</p></div>
+            </div>
+            <div class="menu-arrow">›</div>
+          </div>
+
+          <div class="menu-card" onclick="alert('👑 Mon abonnement\n\nFormule actuelle : Gratuit\nPassez Pro (2.500F) ou Business (9.990F) par Mobile Money !')">
+            <div class="menu-left">
+              <div class="menu-icon" style="color:#FF8F00">👑</div>
+              <div class="menu-text"><h4>Mon abonnement</h4><p>Gratuit</p></div>
+            </div>
+            <div class="menu-arrow">›</div>
+          </div>
+
+          <div class="menu-card" onclick="alert('🌐 Mode Diaspora activé\n\nAccédez à PUBLI depuis la France, le Sénégal, ou les USA sans restriction VPN !')">
+            <div class="menu-left">
+              <div class="menu-icon" style="color:#2962FF">🌐</div>
+              <div class="menu-text"><h4>Mode Diaspora</h4><p>Accès depuis l'étranger sans VPN</p></div>
+            </div>
+            <div class="menu-arrow">›</div>
+          </div>
+
+          <div class="menu-card menu-logout" onclick="if(confirm('Voulez-vous vraiment vous déconnecter de PUBLI ?')) alert('Déconnexion réussie !')">
+            <div class="menu-left">
+              <div class="menu-icon">🚪</div>
+              <div class="menu-text"><h4>Se déconnecter</h4></div>
+            </div>
+            <div class="menu-arrow">›</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- BOTTOM BAR -->
+  <!-- BARRE DE NAVIGATION DU BAS -->
   <div class="bottombar">
-    <div class="tab active" onclick="showPage('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>Accueil</span></div>
-    <div class="tab" onclick="showPage('search')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg><span>Autour</span></div>
-    <div class="tab-plus" onclick="alert('📸 Créer un post\n\n• Photo ou Vidéo (max 60s)\n• Ajouter une description\n• Choisir votre ville')"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
-    <div class="tab" onclick="showPage('boost')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/><path d="m12 15-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/></svg><span>Booster</span></div>
-    <div class="tab" onclick="showPage('profile')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profil</span></div>
+    <div class="tab active" onclick="showTab('home')" id="tab-home">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      <span>Accueil</span>
+    </div>
+    <div class="tab" onclick="showTab('search')" id="tab-search">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <span>Chercher</span>
+    </div>
+    <div class="tab-plus-container">
+      <div class="tab-plus" onclick="openModal('modal-post')">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+    </div>
+    <div class="tab" onclick="openModal('modal-boost')" id="tab-boost">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <span>Booster</span>
+    </div>
+    <div class="tab" onclick="showTab('profile')" id="tab-profile">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profil</span>
+    </div>
   </div>
 </div>
+
+<!-- MODAL 1 : BOOSTER UNE ANNONCE (Calqué sur capture 4) -->
+<div class="modal-overlay" id="modal-boost">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">
+      <h3>Booster une annonce</h3>
+      <div class="modal-close" onclick="closeModal('modal-boost')">✕</div>
+    </div>
+    <div class="modal-sub">Visibilité immédiate · Sans abonnement requis</div>
+
+    <div class="boost-grid">
+      <div class="b-option" onclick="selectBoost(this, 'Boost Éclair', '1 500 FCFA')">
+        <div class="b-opt-title">Boost Éclair ⚡</div>
+        <div class="b-opt-price">1 500 F</div>
+        <div class="b-opt-desc">Push à 1 000 utilisateurs de votre ville</div>
+      </div>
+      <div class="b-option" onclick="selectBoost(this, 'Boost Ville', '4 500 FCFA')">
+        <div class="b-opt-title">Boost Ville 📍</div>
+        <div class="b-opt-price">4 500 F</div>
+        <div class="b-opt-desc">En avant 7 jours dans votre ville</div>
+      </div>
+      <div class="b-option selected" onclick="selectBoost(this, 'Boost National', '12 000 FCFA')">
+        <div class="b-opt-title">Boost National 🇬🇦</div>
+        <div class="b-opt-price">12 000 F</div>
+        <div class="b-opt-desc">En avant 7 jours dans tout le Gabon</div>
+      </div>
+      <div class="b-option" onclick="selectBoost(this, 'Flash du Jour', '22 000 FCFA')">
+        <div class="b-opt-title">Flash du Jour 🔥</div>
+        <div class="b-opt-price">22 000 F</div>
+        <div class="b-opt-desc">Slot premium 24h · tous les utilisateurs</div>
+      </div>
+    </div>
+
+    <label class="form-label">Opérateur</label>
+    <div class="operator-grid">
+      <div class="op-card selected" onclick="selectOp(this, 'Airtel Money')">📱 Airtel Money</div>
+      <div class="op-card" onclick="selectOp(this, 'Moov Money')">📲 Moov Money</div>
+    </div>
+
+    <label class="form-label">Numéro Mobile Money</label>
+    <input class="phone-input" id="pay-phone" placeholder="07x xxx xxxx" value="077 00 00 00">
+
+    <div class="summary-box">
+      <div class="sum-row"><span>Boost</span><span id="sum-boost-name" style="font-weight:700">Boost National</span></div>
+      <div class="sum-row total"><span>Total</span><span id="sum-boost-price">12 000 FCFA</span></div>
+    </div>
+
+    <button class="btn-primary" onclick="confirmBoost()">Payer le boost</button>
+  </div>
+</div>
+
+<!-- MODAL 2 : NOUVELLE ANNONCE (Calqué sur captures 6 & 7) -->
+<div class="modal-overlay" id="modal-post">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">
+      <h3>Nouvelle annonce</h3>
+      <div class="modal-close" onclick="closeModal('modal-post')">✕</div>
+    </div>
+    <div class="modal-sub">Publiez votre produit ou service</div>
+
+    <div class="upload-box" onclick="alert('📸 Ouverture de l appareil photo / galerie (Max 50 Mo)')">
+      <span style="font-size:32px">📷+</span>
+      <h4>Ajouter photos ou vidéo</h4>
+      <p>JPG, PNG, MP4 · Max 50 Mo</p>
+    </div>
+
+    <label class="form-label">Catégorie</label>
+    <select class="select-input">
+      <option>🚗 Automobiles & Motos</option>
+      <option>🏠 Immobilier & Appartements</option>
+      <option>🍽️ Restauration & Hôtels</option>
+      <option>👗 Mode & Beauté</option>
+      <option>📱 Téléphones & Tech</option>
+      <option>🔧 Services Professionnels</option>
+    </select>
+
+    <label class="form-label">Titre</label>
+    <input class="text-input" placeholder="Ex : Révision auto toutes marques">
+
+    <label class="form-label">Description</label>
+    <textarea class="text-input" style="height:90px;resize:none" placeholder="Décrivez votre offre..."></textarea>
+    <div style="text-align:right;font-size:11px;color:gray;margin-top:-10px;margin-bottom:15px">0/500</div>
+
+    <div class="grid-2">
+      <div>
+        <label class="form-label">Prix FCFA</label>
+        <input class="text-input" placeholder="15000" type="number">
+      </div>
+      <div>
+        <label class="form-label">Ville</label>
+        <select class="select-input">
+          <option>Libreville</option>
+          <option>Port-Gentil</option>
+          <option>Franceville</option>
+          <option>Oyem</option>
+          <option>Moanda</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="form-label">Tags</label>
+    <div class="tags-wrap">
+      <div class="tag-pill active" onclick="toggleTag(this)">Promo</div>
+      <div class="tag-pill" onclick="toggleTag(this)">Neuf</div>
+      <div class="tag-pill" onclick="toggleTag(this)">Occasion</div>
+      <div class="tag-pill active" onclick="toggleTag(this)">Urgent</div>
+      <div class="tag-pill" onclick="toggleTag(this)">Livraison</div>
+      <div class="tag-pill" onclick="toggleTag(this)">Négociable</div>
+    </div>
+
+    <button class="btn-primary" onclick="alert('🎉 Annonce publiée avec succès sur PUBLI Gabon !'); closeModal('modal-post')">Publier l'annonce</button>
+  </div>
+</div>
+
 <script>
-function showPage(name){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  const target = document.getElementById('page-'+name);
-  if(target) target.classList.add('active');
+function showTab(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bottombar .tab').forEach(t => t.classList.remove('active'));
   
-  document.querySelectorAll('.bottombar .tab').forEach(t=>{
-    t.classList.remove('active');
-    const span = t.querySelector('span');
-    if(span && span.textContent.toLowerCase().includes(name === 'search' ? 'autour' : name === 'home' ? 'accueil' : name)) {
-      t.classList.add('active');
-    }
-  });
+  const targetPage = document.getElementById('page-' + name);
+  const targetTab = document.getElementById('tab-' + name);
+  if(targetPage) targetPage.classList.add('active');
+  if(targetTab) targetTab.classList.add('active');
 }
 
-// Rendre tous les éléments interactifs une fois le DOM chargé
-document.addEventListener('DOMContentLoaded', () => {
-  // 1. Clic sur les Stories
-  document.querySelectorAll('.story').forEach(story => {
-    story.style.cursor = 'pointer';
-    story.addEventListener('click', () => {
-      const name = story.querySelector('span').textContent;
-      alert(`▶️ Lecture de la Story vidéo (60s max)\n\nCommerçant : ${name}\n📍 Localisation vérifiée au Gabon`);
-    });
-  });
+function openModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
 
-  // 2. Clic sur les pilules de filtres (Province ou Catégories)
-  document.querySelectorAll('.filter-pill').forEach(pill => {
-    pill.addEventListener('click', (e) => {
-      const parent = pill.parentElement;
-      parent.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      const text = pill.textContent;
-      // Petite simulation visuelle
-      if(text.includes('Libreville') || text.includes('Estuaire')) {
-        alert(`📍 Filtre activé : Affichage exclusif des annonces de Libreville & Estuaire.`);
-      } else if(text.includes('POG') || text.includes('Maritime')) {
-        alert(`📍 Filtre activé : Affichage exclusif des annonces de Port-Gentil.`);
-      } else if(text.includes('Restauration')) {
-        alert(`🍽️ Catégorie activée : Hôtels, Restaurants, Cafés & Fast-foods au Gabon.`);
-      }
-    });
-  });
+function selectCat(el) {
+  document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  alert('📂 Affichage de la catégorie : ' + el.querySelector('span').textContent);
+}
 
-  // 3. Boutons "Booster ce post" -> redirige vers la page Booster
-  document.querySelectorAll('.boost-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      alert(`🚀 Vous allez booster cette publication pour multiplier sa visibilité !`);
-      showPage('boost');
-    });
-  });
+function togglePill(el) {
+  document.querySelectorAll('.s-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
 
-  // 4. Boutons d'action (J'aime, Commenter, Partager)
-  document.querySelectorAll('.post-actions button').forEach(btn => {
-    btn.addEventListener('click', function() {
-      if(this.textContent.includes('❤️')) {
-        let count = parseInt(this.textContent.replace('❤️ ', '')) || 10;
-        this.textContent = `❤️ ${count + 1}`;
-        this.style.color = '#FF6600';
-        this.style.fontWeight = 'bold';
-      } else if(this.textContent.includes('💬')) {
-        prompt('💬 Écrivez votre commentaire pour ce commerçant :', 'Super produit ! C est disponible où ?');
-      } else if(this.textContent.includes('↗️')) {
-        alert('📲 Lien copié ! Vous pouvez maintenant partager cette annonce sur WhatsApp ou Facebook.');
-      }
-    });
-  });
+function toggleTag(el) {
+  el.classList.toggle('active');
+}
 
-  // 5. Clic sur les formules de Boost
-  document.querySelectorAll('.boost-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const title = card.querySelector('h3').textContent;
-      const price = card.querySelector('.bc-price').textContent;
-      const choice = confirm(`💳 PAIEMENT MOBILE MONEY (Sans VPN)\n\nFormule : ${title}\nMontant : ${price}\n\nVoulez-vous simuler le paiement via Airtel Money ou Moov Money ?`);
-      if(choice) {
-        const phone = prompt('Entrez votre numéro Mobile Money (ex: 077 XX XX XX) :', '077 00 00 00');
-        if(phone) {
-          alert(`✅ PAIEMENT VALIDÉ !\n\nFélicitations, votre ${title} est maintenant actif. Votre annonce sera mise en avant auprès de la population gabonaise.`);
-        }
-      }
-    });
-  });
+function selectBoost(el, title, price) {
+  document.querySelectorAll('.b-option').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('sum-boost-name').textContent = title;
+  document.getElementById('sum-boost-price').textContent = price;
+}
 
-  // 6. Clic sur les cartes d'abonnement Profil
-  document.querySelectorAll('.sub-card').forEach(sub => {
-    sub.addEventListener('click', () => {
-      document.querySelectorAll('.sub-card').forEach(s => {
-        s.classList.remove('active-sub');
-        const h4 = s.querySelector('h4');
-        h4.textContent = h4.textContent.replace(' ✓', '');
-      });
-      sub.classList.add('active-sub');
-      const h4 = sub.querySelector('h4');
-      if(!h4.textContent.includes('✓')) h4.textContent += ' ✓';
-      alert(`🎉 Abonnement mis à jour avec succès : ${h4.textContent.replace(' ✓', '')}\nPaiement transparent par Mobile Money.`);
-    });
-  });
-});
+function selectOp(el, opName) {
+  document.querySelectorAll('.op-card').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function confirmBoost() {
+  const phone = document.getElementById('pay-phone').value;
+  const boost = document.getElementById('sum-boost-name').textContent;
+  const price = document.getElementById('sum-boost-price').textContent;
+  const op = document.querySelector('.op-card.selected').textContent;
+  
+  if(!phone) {
+    alert('Veuillez entrer un numéro de téléphone valide.');
+    return;
+  }
+  
+  alert(`⚡ DEMANDE DE PAIEMENT ENVOYÉE !\n\nOpérateur : ${op}\nNuméro : ${phone}\nFormule : ${boost} (${price})\n\nVeuillez valider le code PIN sur votre téléphone pour activer immédiatement votre visibilité.`);
+  closeModal('modal-boost');
+}
 </script>
 </body>
 </html>
